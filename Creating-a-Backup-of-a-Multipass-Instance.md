@@ -61,5 +61,3 @@ To restore your Multipass instance from a backup, follow these steps:
 That's it! You have successfully restored your Multipass instance from a backup.
 
 Remember to adjust the commands and variables based on your specific setup and requirements. Backing up and restoring instances is a great way to ensure the safety and preservation of your Multipass environments.
-
-If you have any further questions or need additional assistance, feel free to ask.
