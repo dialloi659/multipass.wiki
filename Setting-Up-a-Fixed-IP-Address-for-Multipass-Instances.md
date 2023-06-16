@@ -6,7 +6,7 @@ In this tutorial, I'll show you how to quickly configure a fixed IP address for 
 
 Before we begin, ensure that you have Multipass installed on your system. You can follow the official Multipass documentation for installation instructions.
 
-1. ## Assigning a Fixed IP Address to an Existing Instance
+## 1. Assigning a Fixed IP Address to an Existing Instance
 
 To assign a fixed IP address to an existing Multipass instance, follow these steps:
 
@@ -28,7 +28,7 @@ To assign a fixed IP address to an existing Multipass instance, follow these ste
 
 After following these steps, your Multipass instance should have a fixed IP address assigned to the `eth0` interface. You can verify the details of the instance using the command `multipass info <instance_name>` to ensure that the IP address has been correctly configured.
 
-1. ## Configuring a Fixed IP Address During Instance Creation
+## 2. Configuring a Fixed IP Address During Instance Creation
 
 If you want to configure a fixed IP address during the creation of a new Multipass instance, follow these steps:
 
