@@ -32,38 +32,28 @@ After following these steps, your Multipass instance should have a fixed IP addr
 
 If you want to configure a fixed IP address during the creation of a new Multipass instance, follow these steps:
 
-1. Use the `multipass launch` command to create a new instance with the desired image and specifications, and add the `--network` flag to specify the network configuration. For example:
+Before creating the instance, let's confirm the available network connections by running the following command:
 
-   ```console
-   multipass launch --name my-instance --network=bridge:br0 --cloud-init cloud-init.yaml
-   ```
+```console
+multipass networks
+```
 
-   Replace `my-instance` with the desired name for your instance, `bridge:br0` with the network bridge configuration you want to use, and `cloud-init.yaml` with the path to your cloud-init file.
+Make a note of the network you want to use for the instance. In this example, we'll use the network named "WiFi" with a manual mode.
 
-2. In your cloud-init file (`cloud-init.yaml`), add the following network configuration:
+To create the instance, run the following command:
 
-   ```yaml
-   #cloud-config
-   network:
-     version: 2
-     ethernets:
-       eth0:
-         addresses:
-           - <ip_address>/<subnet_mask>
-         gateway4: <gateway_ip>
-         nameservers:
-           addresses: [<dns_server_ip>]
-   ```
+```console
+multipass launch -n docker-lab-1 -m 3G -c 2 -d 10G --network name=WiFi,mode=manual
+```
 
-   Replace `<ip_address>`, `<subnet_mask>`, `<gateway_ip>`, and `<dns_server_ip>` with the desired values for your network configuration.
+This command creates a new instance named "docker-lab-1" with the following specifications:
+- `-n docker-lab-1`: Assigns the name "docker-lab-1" to the instance. You can choose any name you prefer.
+- `-m 3G`: Allocates 3GB of memory to the instance. Adjust the value based on your requirements.
+- `-c 2`: Configures the instance with 2 CPU cores. Modify the number as needed.
+- `-d 10G`: Sets the disk size for the instance to 10GB. Modify it according to your needs.
+- `--network name=WiFi,mode=manual`: Connects the instance to the "WiFi" network with manual mode. Replace "WiFi" with the name of your desired network.
 
-3. Save the cloud-init file and run the `multipass launch` command again with the `--cloud-init` flag pointing to your updated cloud-init file:
-
-   ```console
-   multipass launch --name my-instance --network=bridge:br0 --cloud-init cloud-init.yaml
-   ```
-
-   This will create a new instance with the specified fixed IP address and network configuration.
+After executing this command, Multipass will create the instance with the specified parameters. You can choose different values for memory, CPU cores, disk size, and network configuration based on your requirements.
 
 By following these steps, you can either assign a fixed IP address to an existing Multipass instance or configure it during the creation of a new instance. Enjoy your fixed IP address-enabled Multipass instances!
 
